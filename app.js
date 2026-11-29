@@ -70,8 +70,7 @@ function validateAmount(value) {
   if (text === "") return "Enter how many questions you want.";
   if (!/^\d+$/.test(text)) return "Enter a whole number, for example 10.";
   const number = Number(text);
-  if (number < 5 || number > 20) return "Choose a number from 5 to 20.";
-  return "";
+   if (number < 5 || number > 20) return "The quiz needs 5 to 20 questions. Enter a number in that range.";
 }
 
 // ---------- Showing and clearing errors ----------
