@@ -117,7 +117,7 @@ function friendlyError(error) {
   if (error.message === "rate") return "Too many requests. The question server allows one request every 5 seconds. Wait a moment and try again.";
   if (error.message === "param") return "The server did not accept these settings. Change the topic or difficulty and try again.";
   if (error.name === "TypeError") return "Could not reach the question server. Check your internet connection and try again.";
-  return "Something went wrong (code " + error.message + "). Try again in a moment.";
+  return "The question server returned an error (code " + error.message + "). Try again in a few seconds.";
 }
 
 // Button pause so the student does not break the API limit
