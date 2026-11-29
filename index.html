@@ -1,0 +1,112 @@
+<!--
+  Student Names: Altyngali Yerassyl, Amangelgi Bexultan, Kultas Sunggat
+  Student IDs: 240116025, 240116003, 240116002
+  Course: PED 379 — Web Programming
+  Section: [Section number]
+  Assignment: Midterm 2 Project
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Sprint</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/images/logo.svg" alt="Study Sprint logo: a white check mark" width="40" height="40">
+      <h1>Study Sprint</h1>
+    </div>
+    <nav aria-label="Main">
+      <a href="#setup">Set up</a>
+      <a href="#play">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="setup" class="panel">
+      <h2>Build your practice quiz</h2>
+      <p class="lead">Pick a topic, a difficulty and how many questions you want. Each quiz is a quick sprint with a score at the end.</p>
+      <form id="setup-form" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" type="text" autocomplete="name">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="category">Topic</label>
+          <select id="category">
+            <option value="">Choose a topic</option>
+            <option value="9">General Knowledge</option>
+            <option value="17">Science &amp; Nature</option>
+            <option value="18">Computers</option>
+            <option value="19">Mathematics</option>
+            <option value="22">Geography</option>
+            <option value="23">History</option>
+            <option value="25">Art</option>
+            <option value="27">Animals</option>
+          </select>
+          <p class="error" id="category-error"></p>
+        </div>
+        <div class="field">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="">Choose difficulty</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <p class="error" id="difficulty-error"></p>
+        </div>
+        <div class="field">
+          <label for="amount">Number of questions (5–20)</label>
+          <input id="amount" type="text" inputmode="numeric" placeholder="e.g. 10">
+          <p class="error" id="amount-error"></p>
+        </div>
+        <div class="field">
+          <label for="type">Question type (optional)</label>
+          <select id="type">
+            <option value="">Any type</option>
+            <option value="multiple">Multiple choice</option>
+            <option value="boolean">True / False</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="submit" id="start-btn">Start quiz</button>
+          <button type="button" id="demo-error-btn" class="secondary">Demo error</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="play" class="panel" aria-label="Quiz">
+      <div id="state" role="status" aria-live="polite" hidden>
+        <span class="spinner" id="spinner" hidden></span>
+        <p id="state-text"></p>
+        <button type="button" id="retry-btn" hidden>Try again</button>
+      </div>
+
+      <div id="quiz" hidden>
+        <p id="progress"></p>
+        <h3 id="question"></h3>
+        <ul id="answers" class="answers"></ul>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <button type="button" id="next-btn" hidden>Next question</button>
+      </div>
+
+      <div id="result" hidden>
+        <h3 id="result-title"></h3>
+        <p id="result-text"></p>
+        <ul id="review" class="review"></ul>
+        <button type="button" id="again-btn">Play again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>PED 379 Midterm 2 · Questions from <a href="https://opentdb.com" target="_blank" rel="noopener noreferrer">Open Trivia DB</a> (CC BY-SA 4.0)</p>
+  </footer>
+</body>
+</html>
