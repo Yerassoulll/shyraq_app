@@ -36,7 +36,9 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--ba
 .success { color: var(--ok); font-weight: 600; margin: 1rem 0 0; }
 .actions { grid-column: 1 / -1; display: flex; gap: .75rem; flex-wrap: wrap; }
 button { font: inherit; font-weight: 600; padding: .65rem 1.2rem; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
-
+button:hover { background: var(--accent-dark); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--muted); }
 
 #state { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; font-weight: 600; }
 #state p { margin: 0; }
