@@ -268,7 +268,12 @@ function chooseAnswer(clickedButton, answer) {
 
 function showResult() {
   const percent = Math.round((score / questions.length) * 100);
-  resultTitle.textContent = "Sprint finished!";
+    // Pick a short message that matches the score
+  let title = "Keep practicing, you will get there!";
+  if (percent === 100) title = "Perfect score!";
+  else if (percent >= 70) title = "Great job!";
+  else if (percent >= 40) title = "Good effort, review your mistakes below.";
+  resultTitle.textContent = title;
   resultText.textContent = playerName + ", you scored " + score + " of " + questions.length + " (" + percent + "%).";
   reviewList.replaceChildren();
 
