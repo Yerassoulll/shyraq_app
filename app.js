@@ -158,7 +158,7 @@ async function loadQuiz(settings, simulateError) {
   isLoading = true;
   startBtn.disabled = true;
   lastSettings = settings;
-  showState("loading", "Loading questions…");
+  showState("loading", "Loading " + settings.amount + " questions…");
 
   try {
     if (simulateError) throw new Error("demo");
