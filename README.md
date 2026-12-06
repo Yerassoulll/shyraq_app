@@ -44,7 +44,8 @@ Every member took part in design, coding, testing, documentation and defense pre
 | Amangelgi Bexultan | 240116003 | Form validation, quiz logic (score, answers, review) |
 | Kultas Sunggat | 240116002 | figma design, HTML structure, CSS and responsive layout |
 
-Live application: [link]
+Live application: 
+ https://github.com/Yerassoulll/shyraq_app.git
 
 ## 6. Individual contributions (from GitHub commit history)
 [Short list per member, with commit examples]
