@@ -45,7 +45,7 @@ Every member took part in design, coding, testing, documentation and defense pre
 | Kultas Sunggat | 240116002 | figma design, HTML structure, CSS and responsive layout |
 
 Live application: 
- https://github.com/Yerassoulll/shyraq_app.git
+ 
 
 ## 6. Individual contributions (from GitHub commit history)
 [Short list per member, with commit examples]
