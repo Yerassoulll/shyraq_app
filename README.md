@@ -2,13 +2,22 @@
   Student Names: Altyngali Yerassyl, Amangelgi Bexultan, Kultas Sunggat
   Student IDs: 240116025, 240116003, 240116002
   Course: PED 379 — Web Programming
-  Section: [Section number]
+  Section: 3
   Assignment: Midterm 2 Project
 -->
 # Shyraq
 
+## Project links
+- **GitHub repository:** [Yerassoulll/shyraq_app](https://github.com/Yerassoulll/shyraq_app)
+- **Live application:** [https://yerassoulll.github.io/shyraq_app/](https://yerassoulll.github.io/shyraq_app/)
+
 ## 1. Concept and target users
 A study dashboard for university students. In one place, students can plan deadlines, run focus sessions, track daily habits, review flashcards, read study tips, monitor progress, and take topic quizzes. All personal data stays in the student's own browser (localStorage).
+
+## Technology
+- HTML5, CSS3, and vanilla JavaScript (no frameworks or external UI libraries).
+- `localStorage` for saving personal data in the browser.
+- Open Trivia DB for quiz questions.
 
 ## 2. Features
 - **Design-to-code:** layout, palette and components follow our design: [Figma / Canva link]
@@ -43,9 +52,6 @@ Every member took part in design, coding, testing, documentation and defense pre
 | Altyngali Yerassyl | 240116025 | API integration, loading/empty/error states, error messages |
 | Amangelgi Bexultan | 240116003 | Form validation, quiz logic (score, answers, review) |
 | Kultas Sunggat | 240116002 | figma design, HTML structure, CSS and responsive layout |
-
-Live application: 
- 
 
 ## 6. Individual contributions (from GitHub commit history)
 [Short list per member, with commit examples]
