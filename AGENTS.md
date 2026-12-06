@@ -7,7 +7,7 @@
 -->
 # Instructions for AI assistants (AGENTS.md)
 
-Project: Study Sprint — a quiz trainer for students using the Open Trivia DB API (PED 379, Midterm 2).
+Project: Shyraq — a study dashboard for students (focus timer, planner, habits, flashcards, tips, stats) with topic quizzes from the Open Trivia DB API (PED 379, Midterm 2). Personal data is stored only in localStorage.
 
 ## Hard rules
 - Use only standard HTML5, CSS3 and vanilla ES6+ JavaScript. No Bootstrap, Tailwind, jQuery, React or any library or CDN script.
