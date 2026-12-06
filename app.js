@@ -330,7 +330,7 @@ retryBtn.addEventListener("click", () => {
 });
 
 // =====================================================================
-// STUDY DASHBOARD: tabs, theme, profile, focus timer, planner, habits,
+// STUDY DASHBOARD: tabs, profile, focus timer, planner, habits,
 // flashcards, tips and stats. Everything is saved in localStorage.
 // =====================================================================
 
@@ -436,20 +436,6 @@ for (const button of tabButtons) {
 for (const button of document.querySelectorAll("[data-open]")) {
   button.addEventListener("click", () => openTab(button.dataset.open));
 }
-
-// ---------- Theme ----------
-const themeSelect = document.getElementById("theme");
-
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme; // CSS picks colors by data-theme
-  themeSelect.value = theme;
-}
-
-applyTheme(loadData("ss-theme", "light"));
-themeSelect.addEventListener("change", () => {
-  applyTheme(themeSelect.value);
-  saveData("ss-theme", themeSelect.value);
-});
 
 // ---------- Profile ----------
 const profilePanel = document.getElementById("profile-panel");
