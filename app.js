@@ -254,7 +254,7 @@ function chooseAnswer(clickedButton, answer) {
     score++;
     feedbackText.textContent = "Correct!";
   } else {
-    missed.push({ text: question.text, yours: answer, correct: question.correct });
+    missed.push({ number: current + 1, text: question.text, yours: answer, correct: question.correct });
     feedbackText.textContent = "Not quite. The correct answer is: " + question.correct;
   }
 
