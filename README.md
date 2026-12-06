@@ -5,18 +5,25 @@
   Section: [Section number]
   Assignment: Midterm 2 Project
 -->
-# Study Sprint
+# Shyraq
 
 ## 1. Concept and target users
-A quiz trainer for university students. A student chooses a topic, a difficulty and the number of questions, answers them one by one with instant feedback, and gets a score and a list of mistakes at the end. It helps with quick self-testing before exams.
+A study dashboard for university students. In one place, students can plan deadlines, run focus sessions, track daily habits, review flashcards, read study tips, monitor progress, and take topic quizzes. All personal data stays in the student's own browser (localStorage).
 
 ## 2. Features
-- **Canva-to-code:** layout, palette and components follow the Canva design: [Canva link]
-- **Responsive layout:** CSS Grid and Flexbox, media query at 600 px.
-- **Form validation:** custom messages under each field, `preventDefault()`, invalid data never reaches the API, success message when the quiz is ready.
-- **REST API:** `fetch`, `async/await`, `try/catch`, JSON parsing, questions shown through DOM methods.
-- **Four states:** loading, success (quiz), empty (not enough questions), error (rate limit, bad settings, no connection). A "Demo error" button shows the error state during the defense.
-- **Quiz logic:** shuffled answers, score, per-question feedback, final review of mistakes.
+- **Design-to-code:** layout, palette and components follow our design: [Figma / Canva link]
+- **Tabs:** Today, Quiz, Planner, Habits, Knowledge, Stats (one page, sections shown and hidden with JavaScript).
+- **Profile:** name, study area and daily focus goal (form with validation and a success message).
+- **Themes:** Light, Night, Ocean, Forest, Sunset (CSS variables switched by `data-theme`), choice is remembered. The default palette pairs a soft lavender-tinted background with deep ink and a vivid violet accent.
+- **Focus timer:** Focus 25 / Break 5 / Long break 15 minutes, start, pause, reset; finished focus sessions are saved.
+- **Planner:** tasks with subject, due date and priority; done checkbox, delete, filter (All / In progress / Done), progress bar.
+- **Habits:** add habits, tick them for today, count of days done.
+- **Flashcards:** create cards (subject, question, answer), review round with "Show answer", "I knew it" and "Review again".
+- **Study tips:** tips with topic filters and a "Thought for today".
+- **Stats:** total focus time, sessions, tasks, habit check-ins, learned cards, quizzes played, best score, and a 7-day focus bar chart.
+- **Quiz (REST API):** `fetch`, `async/await`, `try/catch`, JSON parsing, questions shown through DOM methods; loading, success, empty and error states; a "Demo error" button shows the error state during the defense.
+- **Form validation (all forms):** labels linked with `for`/`id`, `preventDefault()`, custom messages under each field, invalid data is never saved or sent.
+- **Responsive layout:** CSS Grid and Flexbox, media query at 700 px.
 
 ## 3. API
 Open Trivia DB, `https://opentdb.com/api.php`. No API key, so no secrets are in this repository. Example request:
@@ -26,7 +33,7 @@ Fields used: `response_code` (0 ok, 1 no results, 2 bad parameter, 5 rate limit)
 ## 4. Setup
 1. Clone the repository.
 2. Open `index.html` with Live Server in VS Code (or open the file in a browser).
-3. Fill in the form and press **Start quiz**.
+3. Create your profile on the Today tab, then try the other tabs. The Quiz tab needs an internet connection.
 
 ## 5. Group members and roles
 Every member took part in design, coding, testing, documentation and defense preparation. Main focus areas:
