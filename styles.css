@@ -8,29 +8,34 @@
 
 /* ---------- Colors: one set of variables per theme ---------- */
 :root, [data-theme="light"] {
-  --bg: #eef2f6; --surface: #ffffff; --ink: #0f1f3a; --muted: #52607a;
-  --accent: #2f5bea; --accent-dark: #1f43b8; --link: #1f43b8; --soft: #e3eafc;
-  --ok: #1f8a5b; --bad: #c0392b; --line: #d5dde8;
+  --bg: #f6f4fb; --surface: #ffffff; --ink: #211b2d; --muted: #716b7e;
+  --accent: #7657f6; --accent-dark: #6042df; --link: #6042df; --soft: #eeeaff;
+  --ok: #23845b; --ok-soft: #e0f3e9; --ok-ink: #14583e;
+  --bad: #c2414b; --bad-soft: #fde8ea; --bad-ink: #812e37; --line: #e5e0ef;
 }
 [data-theme="night"] {
-  --bg: #0f1624; --surface: #18213a; --ink: #e7ecf5; --muted: #a3afc6;
-  --accent: #4a6cf0; --accent-dark: #3a58d0; --link: #9fb3ff; --soft: #24305a;
-  --ok: #4cc38a; --bad: #ff8a7a; --line: #2a3655;
+  --bg: #171421; --surface: #211d2e; --ink: #f3efff; --muted: #b4adc4;
+  --accent: #a18aff; --accent-dark: #8870ed; --link: #c0b3ff; --soft: #302943;
+  --ok: #64d5a2; --ok-soft: #1e3c33; --ok-ink: #a5efca;
+  --bad: #ff8994; --bad-soft: #4a2933; --bad-ink: #ffc0c5; --line: #3b344a;
 }
 [data-theme="ocean"] {
-  --bg: #e8f4f8; --surface: #ffffff; --ink: #0b2a3a; --muted: #45616f;
-  --accent: #0e7490; --accent-dark: #0b5c72; --link: #0b5c72; --soft: #d5eef5;
-  --ok: #1f8a5b; --bad: #c0392b; --line: #cfe3ea;
+  --bg: #edf7f8; --surface: #ffffff; --ink: #17323a; --muted: #587078;
+  --accent: #168a91; --accent-dark: #106e75; --link: #106e75; --soft: #d9f0f0;
+  --ok: #23845b; --ok-soft: #e0f3e9; --ok-ink: #14583e;
+  --bad: #c2414b; --bad-soft: #fde8ea; --bad-ink: #812e37; --line: #d3e8e9;
 }
 [data-theme="forest"] {
-  --bg: #eef4ec; --surface: #ffffff; --ink: #14301c; --muted: #4f6555;
-  --accent: #2f7a45; --accent-dark: #235c34; --link: #235c34; --soft: #dcecdf;
-  --ok: #1f8a5b; --bad: #c0392b; --line: #d3e2d4;
+  --bg: #f0f5ef; --surface: #ffffff; --ink: #1d3326; --muted: #5c7062;
+  --accent: #47845a; --accent-dark: #356a46; --link: #356a46; --soft: #e1eee2;
+  --ok: #23845b; --ok-soft: #e0f3e9; --ok-ink: #14583e;
+  --bad: #c2414b; --bad-soft: #fde8ea; --bad-ink: #812e37; --line: #d9e5d9;
 }
 [data-theme="sunset"] {
-  --bg: #fbf1ea; --surface: #ffffff; --ink: #3a1f14; --muted: #77584a;
-  --accent: #c2410c; --accent-dark: #9a330a; --link: #9a330a; --soft: #fbe2d3;
-  --ok: #1f8a5b; --bad: #b42318; --line: #f0d9cb;
+  --bg: #fbf2ee; --surface: #ffffff; --ink: #38252a; --muted: #796269;
+  --accent: #d45d74; --accent-dark: #b9455d; --link: #b9455d; --soft: #f9e3e7;
+  --ok: #23845b; --ok-soft: #e0f3e9; --ok-ink: #14583e;
+  --bad: #b42318; --bad-soft: #fde8ea; --bad-ink: #812e37; --line: #eedde0;
 }
 :root {
   --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -111,8 +116,8 @@ button.secondary:hover { background: var(--soft); }
 .item-meta { color: var(--muted); font-size: .9rem; }
 .item-list li.done .item-text { text-decoration: line-through; color: var(--muted); }
 .badge { font-size: .8rem; font-weight: 600; padding: .1rem .55rem; border-radius: 999px; background: var(--soft); color: var(--ink); }
-.badge.high { background: #fdeceb; color: #7a1f16; }
-.badge.low { background: #e1f4ea; color: #0d4d33; }
+.badge.high { background: var(--bad-soft); color: var(--bad-ink); }
+.badge.low { background: var(--ok-soft); color: var(--ok-ink); }
 .item-list button { padding: .4rem .8rem; }
 
 /* ---------- Flashcard review ---------- */
@@ -148,8 +153,8 @@ button.secondary:hover { background: var(--soft); }
 .answers button { width: 100%; text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--muted); }
 .answers button:hover:not(:disabled) { background: var(--soft); }
 .answers button:disabled { opacity: 1; cursor: default; }
-.answers button.correct { background: #e1f4ea; border-color: var(--ok); color: #0d4d33; }
-.answers button.wrong { background: #fdeceb; border-color: var(--bad); color: #7a1f16; }
+.answers button.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-ink); }
+.answers button.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad-ink); }
 #feedback { font-weight: 600; min-height: 1.5em; margin: 0 0 .75rem; }
 .review { padding-left: 1.2rem; display: grid; gap: .6rem; }
 .review p { margin: 0; color: var(--muted); }
