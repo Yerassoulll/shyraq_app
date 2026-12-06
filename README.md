@@ -57,7 +57,6 @@ Every member took part in design, coding, testing, documentation and defense pre
 [Short list per member, with commit examples]
 
 ## 7. AI disclosure
-[Edit this section so it matches what really happened.]
 - **Tool:** [Claude / GitHub Copilot / other]
 - **Planning:** AI helped compare project ideas and choose the Open Trivia DB API and the quiz concept.
 - **Code:** AI generated the first draft of `index.html`, `styles.css`, `app.js`, `AGENTS.md` and this README.
