@@ -9,7 +9,7 @@
 "use strict";
 
 const API_URL = "https://opentdb.com/api.php";
-const COOLDOWN_SECONDS = 5; // Open Trivia DB allows one request per 5 seconds
+const COOLDOWN_SECONDS = 5;// Open Trivia DB allows one request per 5 seconds
 
 // ---------- Page elements ----------
 const setupForm = document.getElementById("setup-form");
@@ -273,7 +273,7 @@ function chooseAnswer(clickedButton, answer) {
 function showResult() {
   const percent = Math.round((score / questions.length) * 100);
   resultTitle.textContent = "Sprint finished!";
-  resultText.textContent = playerName + ", you scored " + score + " of " + questions.length + " (" + percent + "%).";
+  resultText.textContent = playerName + ", you scored " + score + " of " + questions.length + " (" + percent + "%). " + getVerdict(percent);
   reviewList.replaceChildren();
 
   if (missed.length === 0) {
