@@ -6,36 +6,12 @@
   Assignment: Midterm 2 Project
 */
 
-/* ---------- Colors: one set of variables per theme ---------- */
-:root, [data-theme="light"] {
+/* ---------- Default colors ---------- */
+:root {
   --bg: #f6f4fb; --surface: #ffffff; --ink: #211b2d; --muted: #716b7e;
   --accent: #7657f6; --accent-dark: #6042df; --link: #6042df; --soft: #eeeaff;
   --ok: #23845b; --ok-soft: #e0f3e9; --ok-ink: #14583e;
   --bad: #c2414b; --bad-soft: #fde8ea; --bad-ink: #812e37; --line: #e5e0ef;
-}
-[data-theme="night"] {
-  --bg: #171421; --surface: #211d2e; --ink: #f3efff; --muted: #b4adc4;
-  --accent: #a18aff; --accent-dark: #8870ed; --link: #c0b3ff; --soft: #302943;
-  --ok: #64d5a2; --ok-soft: #1e3c33; --ok-ink: #a5efca;
-  --bad: #ff8994; --bad-soft: #4a2933; --bad-ink: #ffc0c5; --line: #3b344a;
-}
-[data-theme="ocean"] {
-  --bg: #edf7f8; --surface: #ffffff; --ink: #17323a; --muted: #587078;
-  --accent: #168a91; --accent-dark: #106e75; --link: #106e75; --soft: #d9f0f0;
-  --ok: #23845b; --ok-soft: #e0f3e9; --ok-ink: #14583e;
-  --bad: #c2414b; --bad-soft: #fde8ea; --bad-ink: #812e37; --line: #d3e8e9;
-}
-[data-theme="forest"] {
-  --bg: #f0f5ef; --surface: #ffffff; --ink: #1d3326; --muted: #5c7062;
-  --accent: #47845a; --accent-dark: #356a46; --link: #356a46; --soft: #e1eee2;
-  --ok: #23845b; --ok-soft: #e0f3e9; --ok-ink: #14583e;
-  --bad: #c2414b; --bad-soft: #fde8ea; --bad-ink: #812e37; --line: #d9e5d9;
-}
-[data-theme="sunset"] {
-  --bg: #fbf2ee; --surface: #ffffff; --ink: #38252a; --muted: #796269;
-  --accent: #d45d74; --accent-dark: #b9455d; --link: #b9455d; --soft: #f9e3e7;
-  --ok: #23845b; --ok-soft: #e0f3e9; --ok-ink: #14583e;
-  --bad: #b42318; --bad-soft: #fde8ea; --bad-ink: #812e37; --line: #eedde0;
 }
 :root {
   --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -60,7 +36,6 @@ a { color: var(--link); }
 .tab { background: transparent; color: var(--muted); padding: .5rem .8rem; white-space: nowrap; }
 .tab:hover { background: var(--soft); color: var(--ink); }
 .tab[aria-current="page"] { background: var(--soft); color: var(--ink); }
-.theme-picker { display: flex; align-items: center; gap: .5rem; }
 
 /* ---------- Layout ---------- */
 main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
@@ -174,7 +149,7 @@ button.secondary:hover { background: var(--soft); }
 }
 
 /* ---------- Study dashboard visual refresh ---------- */
-:root, [data-theme="light"] {
+:root {
   --bg: #f5f6fb;
   --surface: #ffffff;
   --ink: #202033;
@@ -207,10 +182,6 @@ body { background: var(--bg); }
 .tabs { display: flex; flex: 0 0 auto; flex-direction: column; gap: .45rem; overflow: visible; }
 .tab { width: 100%; padding: .8rem 1rem; color: rgb(255 255 255 / 82%); text-align: left; border-radius: 12px; }
 .tab:hover, .tab[aria-current="page"] { color: #fff; background: rgb(255 255 255 / 19%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%); }
-.theme-picker { margin-top: auto; flex-wrap: wrap; color: rgb(255 255 255 / 85%); }
-.theme-picker { display: none; }
-.theme-picker select { max-width: 100%; border-color: rgb(255 255 255 / 28%); color: #fff; background: rgb(255 255 255 / 13%); }
-.theme-picker select option { color: #202033; }
 main { max-width: 1440px; margin: 0 0 0 248px; padding: 2rem clamp(1.25rem, 3vw, 3rem); }
 .tab-panel { gap: 1.2rem; }
 .panel { padding: 1.35rem 1.5rem; border: 1px solid rgb(232 232 243 / 85%); border-radius: 18px; box-shadow: 0 7px 24px rgb(40 39 80 / 5%); }
@@ -241,7 +212,6 @@ button { border-radius: 10px; box-shadow: 0 3px 9px rgb(49 43 120 / 10%); }
   .brand { align-items: center; }
   .tabs { order: 3; flex-direction: row; flex-wrap: wrap; gap: .25rem; }
   .tab { width: auto; padding: .5rem .75rem; }
-  .theme-picker { margin-top: 0; }
   main { margin: 0; padding: 1rem; }
   .site-footer { margin-left: 0; }
   .stat-row { grid-template-columns: 1fr; }
