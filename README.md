@@ -42,7 +42,7 @@ Every member took part in design, coding, testing, documentation and defense pre
 |---|---|---|
 | Altyngali Yerassyl | 240116025 | API integration, loading/empty/error states, error messages |
 | Amangelgi Bexultan | 240116003 | Form validation, quiz logic (score, answers, review) |
-| Kultas Sunggat | 240116002 | Canva design, HTML structure, CSS and responsive layout |
+| Kultas Sunggat | 240116002 | figma design, HTML structure, CSS and responsive layout |
 
 Live application: [link]
 
