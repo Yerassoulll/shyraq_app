@@ -2,7 +2,7 @@
   Student Names: Altyngali Yerassyl, Amangelgi Bexultan, Kultas Sunggat
   Student IDs: 240116025, 240116003, 240116002
   Course: PED 379 — Web Programming
-  Section: [Section number]
+  Section: 3
   Assignment: Midterm 2 Project
 -->
 # Instructions for AI assistants (AGENTS.md)
