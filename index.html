@@ -6,12 +6,13 @@
   Assignment: Midterm 2 Project
 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Study Sprint: a quick quiz trainer for university students.">
+  <meta name="description" content="Study Sprint: a study dashboard with a focus timer, planner, habits, flashcards and topic quizzes.">
   <title>Study Sprint</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -19,91 +20,344 @@
   <header class="site-header">
     <div class="brand">
       <img src="assets/images/logo.svg" alt="Study Sprint logo: a white check mark" width="40" height="40">
-      <h1>Study Sprint</h1>
+      <p class="brand-name">Study Sprint</p>
     </div>
-    <nav aria-label="Main">
-      <a href="#setup">Set up</a>
-      <a href="#play">Quiz</a>
+    <nav class="tabs" aria-label="Main">
+      <button type="button" class="tab" data-tab="today" aria-current="page">Today</button>
+      <button type="button" class="tab" data-tab="quiz">Quiz</button>
+      <button type="button" class="tab" data-tab="planner">Planner</button>
+      <button type="button" class="tab" data-tab="habits">Habits</button>
+      <button type="button" class="tab" data-tab="knowledge">Knowledge</button>
+      <button type="button" class="tab" data-tab="stats">Stats</button>
     </nav>
+    <div class="theme-picker">
+      <label for="theme">Theme</label>
+      <select id="theme">
+        <option value="light">Light</option>
+        <option value="night">Night</option>
+        <option value="ocean">Ocean</option>
+        <option value="forest">Forest</option>
+        <option value="sunset">Sunset</option>
+      </select>
+    </div>
   </header>
 
   <main>
-    <section id="setup" class="panel">
-      <h2>Build your practice quiz</h2>
-      <p class="lead">Pick a topic, a difficulty and how many questions you want. Each quiz is a quick sprint with a score at the end.</p>
-      <form id="setup-form" novalidate>
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" type="text" autocomplete="name">
-          <p class="error" id="name-error"></p>
+    <!-- ===== TAB: TODAY ===== -->
+    <div id="tab-today" class="tab-panel">
+      <section class="panel hero" aria-labelledby="greeting">
+        <div>
+          <h1 id="greeting">Hi!</h1>
+          <p class="lead" id="greeting-text">Create your profile to start your study day.</p>
+          <p class="success" id="profile-success" role="status"></p>
         </div>
-        <div class="field">
-          <label for="category">Topic</label>
-          <select id="category">
-            <option value="">Choose a topic</option>
-            <option value="9">General Knowledge</option>
-            <option value="17">Science &amp; Nature</option>
-            <option value="18">Computers</option>
-            <option value="19">Mathematics</option>
-            <option value="22">Geography</option>
-            <option value="23">History</option>
-            <option value="25">Art</option>
-            <option value="27">Animals</option>
-          </select>
-          <p class="error" id="category-error"></p>
+        <button type="button" id="edit-profile-btn" class="secondary">Edit profile</button>
+      </section>
+
+      <section id="profile-panel" class="panel" aria-labelledby="profile-title">
+        <h2 id="profile-title">Create your space</h2>
+        <p class="lead">Your profile is saved only in this browser.</p>
+        <form id="profile-form" novalidate>
+          <div class="field">
+            <label for="profile-name">Your name</label>
+            <input id="profile-name" type="text" autocomplete="name">
+            <p class="error" id="profile-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="profile-area">Study area (optional)</label>
+            <input id="profile-area" type="text" placeholder="e.g. Computer Science">
+            <p class="error" id="profile-area-error"></p>
+          </div>
+          <div class="field">
+            <label for="profile-goal">Daily focus goal</label>
+            <select id="profile-goal">
+              <option value="">Choose a goal</option>
+              <option value="1">1 hour</option>
+              <option value="2">2 hours</option>
+              <option value="3">3 hours</option>
+              <option value="4">4 hours</option>
+            </select>
+            <p class="error" id="profile-goal-error"></p>
+          </div>
+          <div class="actions">
+            <button type="submit">Save my profile</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="stat-row" aria-label="Today in numbers">
+        <article class="stat">
+          <h2>Focus today</h2>
+          <p class="stat-value" id="today-focus">0 min</p>
+          <div class="bar"><span class="bar-fill" id="today-focus-bar"></span></div>
+          <p class="stat-note" id="today-focus-note">Set a goal in your profile</p>
+        </article>
+        <article class="stat">
+          <h2>Tasks done</h2>
+          <p class="stat-value" id="today-tasks">0 / 0</p>
+          <button type="button" class="link-btn" data-open="planner">Open planner →</button>
+        </article>
+        <article class="stat">
+          <h2>Habits today</h2>
+          <p class="stat-value" id="today-habits">0 / 0</p>
+          <button type="button" class="link-btn" data-open="habits">Open habits →</button>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="timer-title">
+        <h2 id="timer-title">Focus session</h2>
+        <div class="mode-row" role="group" aria-label="Timer mode">
+          <button type="button" class="chip" data-mode="focus" aria-pressed="true">Focus 25</button>
+          <button type="button" class="chip" data-mode="short" aria-pressed="false">Break 5</button>
+          <button type="button" class="chip" data-mode="long" aria-pressed="false">Long break 15</button>
         </div>
-        <div class="field">
-          <label for="difficulty">Difficulty</label>
-          <select id="difficulty">
-            <option value="">Choose difficulty</option>
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-          <p class="error" id="difficulty-error"></p>
-        </div>
-        <div class="field">
-          <label for="amount">Number of questions (5–20)</label>
-          <input id="amount" type="text" inputmode="numeric" placeholder="e.g. 10">
-          <p class="error" id="amount-error"></p>
-        </div>
-        <div class="field">
-          <label for="type">Question type (optional)</label>
-          <select id="type">
-            <option value="">Any type</option>
-            <option value="multiple">Multiple choice</option>
-            <option value="boolean">True / False</option>
-          </select>
-        </div>
+        <p class="timer" id="timer-display" aria-live="off">25:00</p>
         <div class="actions">
-          <button type="submit" id="start-btn">Start quiz</button>
-          <button type="button" id="demo-error-btn" class="secondary">Demo error</button>
+          <button type="button" id="timer-start">Start</button>
+          <button type="button" id="timer-reset" class="secondary">Reset</button>
         </div>
-      </form>
-    </section>
+        <p class="success" id="timer-message" role="status"></p>
+        <p class="stat-note" id="timer-today">Today: 0 sessions, 0 min</p>
+      </section>
 
-    <section id="play" class="panel" aria-label="Quiz">
-      <div id="state" role="status" aria-live="polite" hidden>
-        <span class="spinner" id="spinner" hidden></span>
-        <p id="state-text"></p>
-        <button type="button" id="retry-btn" hidden>Try again</button>
-      </div>
+      <section class="panel" aria-labelledby="tip-day-title">
+        <h2 id="tip-day-title">Thought for today</h2>
+        <h3 id="tip-day-heading"></h3>
+        <p id="tip-day-text"></p>
+      </section>
+    </div>
 
-      <div id="quiz" hidden>
-        <p id="progress"></p>
-        <h3 id="question"></h3>
-        <ul id="answers" class="answers"></ul>
-        <p id="feedback" role="status" aria-live="polite"></p>
-        <button type="button" id="next-btn" hidden>Next question</button>
-      </div>
+    <!-- ===== TAB: QUIZ (REST API) ===== -->
+    <div id="tab-quiz" class="tab-panel" hidden>
+      <section id="setup" class="panel">
+        <h2>Build your practice quiz</h2>
+        <p class="lead">Pick a topic, a difficulty and how many questions you want. Each quiz is a quick sprint with a score at the end.</p>
+        <form id="setup-form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" type="text" autocomplete="name">
+            <p class="error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="category">Topic</label>
+            <select id="category">
+              <option value="">Choose a topic</option>
+              <option value="9">General Knowledge</option>
+              <option value="17">Science &amp; Nature</option>
+              <option value="18">Computers</option>
+              <option value="19">Mathematics</option>
+              <option value="22">Geography</option>
+              <option value="23">History</option>
+              <option value="25">Art</option>
+              <option value="27">Animals</option>
+            </select>
+            <p class="error" id="category-error"></p>
+          </div>
+          <div class="field">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+              <option value="">Choose difficulty</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+            <p class="error" id="difficulty-error"></p>
+          </div>
+          <div class="field">
+            <label for="amount">Number of questions (5–20)</label>
+            <input id="amount" type="text" inputmode="numeric" placeholder="e.g. 10">
+            <p class="error" id="amount-error"></p>
+          </div>
+          <div class="field">
+            <label for="type">Question type (optional)</label>
+            <select id="type">
+              <option value="">Any type</option>
+              <option value="multiple">Multiple choice</option>
+              <option value="boolean">True / False</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="submit" id="start-btn">Start quiz</button>
+            <button type="button" id="demo-error-btn" class="secondary">Demo error</button>
+          </div>
+        </form>
+      </section>
 
-      <div id="result" hidden>
-        <h3 id="result-title"></h3>
-        <p id="result-text"></p>
-        <ul id="review" class="review"></ul>
-        <button type="button" id="again-btn">Play again</button>
-      </div>
-    </section>
+      <section id="play" class="panel" aria-label="Quiz">
+        <div id="state" role="status" aria-live="polite" hidden>
+          <span class="spinner" id="spinner" hidden></span>
+          <p id="state-text"></p>
+          <button type="button" id="retry-btn" hidden>Try again</button>
+        </div>
+
+        <div id="quiz" hidden>
+          <p id="progress"></p>
+          <h3 id="question"></h3>
+          <ul id="answers" class="answers"></ul>
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <button type="button" id="next-btn" hidden>Next question</button>
+        </div>
+
+        <div id="result" hidden>
+          <h3 id="result-title"></h3>
+          <p id="result-text"></p>
+          <ul id="review" class="review"></ul>
+          <button type="button" id="again-btn">Play again</button>
+        </div>
+        <p class="stat-note" id="quiz-empty-note">Fill in the form above to load questions from Open Trivia DB.</p>
+      </section>
+    </div>
+
+    <!-- ===== TAB: PLANNER ===== -->
+    <div id="tab-planner" class="tab-panel" hidden>
+      <section class="panel" aria-labelledby="planner-title">
+        <h2 id="planner-title">Study planner</h2>
+        <p class="lead">Write down your deadlines. Tasks are saved in this browser.</p>
+        <form id="planner-form" novalidate>
+          <div class="field">
+            <label for="task-subject">Subject</label>
+            <input id="task-subject" type="text" placeholder="e.g. Web Programming">
+            <p class="error" id="task-subject-error"></p>
+          </div>
+          <div class="field">
+            <label for="task-title">Task</label>
+            <input id="task-title" type="text" placeholder="e.g. Finish README">
+            <p class="error" id="task-title-error"></p>
+          </div>
+          <div class="field">
+            <label for="task-date">Due date</label>
+            <input id="task-date" type="date">
+            <p class="error" id="task-date-error"></p>
+          </div>
+          <div class="field">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="high">Important</option>
+              <option value="normal" selected>Normal</option>
+              <option value="low">Can wait</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="submit">Add task</button>
+          </div>
+        </form>
+        <p class="success" id="task-success" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">My tasks</h2>
+        <div class="bar"><span class="bar-fill" id="task-bar"></span></div>
+        <p id="task-count" class="stat-note"></p>
+        <div class="mode-row" role="group" aria-label="Filter tasks">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="active" aria-pressed="false">In progress</button>
+          <button type="button" class="chip" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <ul id="task-list" class="item-list"></ul>
+      </section>
+    </div>
+
+    <!-- ===== TAB: HABITS ===== -->
+    <div id="tab-habits" class="tab-panel" hidden>
+      <section class="panel" aria-labelledby="habit-form-title">
+        <h2 id="habit-form-title">Habits that stick</h2>
+        <p class="lead">Small daily actions add up. Tick a habit when you do it today.</p>
+        <form id="habit-form" novalidate>
+          <div class="field">
+            <label for="habit-name">Habit</label>
+            <input id="habit-name" type="text" placeholder="e.g. Read 10 pages">
+            <p class="error" id="habit-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="habit-note">Reminder for yourself (optional)</label>
+            <input id="habit-note" type="text" placeholder="e.g. After dinner">
+            <p class="error" id="habit-note-error"></p>
+          </div>
+          <div class="actions">
+            <button type="submit">Add habit</button>
+          </div>
+        </form>
+        <p class="success" id="habit-success" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="habits-title">
+        <h2 id="habits-title">My daily habits</h2>
+        <p id="habit-count" class="stat-note"></p>
+        <ul id="habit-list" class="item-list"></ul>
+      </section>
+    </div>
+
+    <!-- ===== TAB: KNOWLEDGE ===== -->
+    <div id="tab-knowledge" class="tab-panel" hidden>
+      <section class="panel" aria-labelledby="cards-title">
+        <h2 id="cards-title">Flashcards for review</h2>
+        <p class="stat-note" id="card-count">0 cards · 0 learned · 0 to review</p>
+        <div class="actions">
+          <button type="button" id="review-start">Start review</button>
+        </div>
+        <div id="review-box" class="review-box" hidden>
+          <p class="stat-note" id="review-subject"></p>
+          <h3 id="review-question"></h3>
+          <p id="review-answer" class="review-answer" hidden></p>
+          <div class="actions">
+            <button type="button" id="review-show">Show answer</button>
+            <button type="button" id="review-knew" hidden>I knew it</button>
+            <button type="button" id="review-again" class="secondary" hidden>Review again</button>
+          </div>
+        </div>
+        <p id="review-message" class="stat-note" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="card-form-title">
+        <h2 id="card-form-title">New card</h2>
+        <form id="card-form" novalidate>
+          <div class="field">
+            <label for="card-subject">Subject</label>
+            <input id="card-subject" type="text" placeholder="e.g. JavaScript">
+            <p class="error" id="card-subject-error"></p>
+          </div>
+          <div class="field">
+            <label for="card-question">Question</label>
+            <input id="card-question" type="text" placeholder="e.g. What does JSON.parse do?">
+            <p class="error" id="card-question-error"></p>
+          </div>
+          <div class="field wide">
+            <label for="card-answer">Answer</label>
+            <textarea id="card-answer" rows="3" placeholder="e.g. Turns JSON text into a JavaScript value"></textarea>
+            <p class="error" id="card-answer-error"></p>
+          </div>
+          <div class="actions">
+            <button type="submit">Save card</button>
+          </div>
+        </form>
+        <p class="success" id="card-success" role="status"></p>
+        <ul id="card-list" class="item-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="tips-title">
+        <h2 id="tips-title">Study tips</h2>
+        <div class="mode-row" role="group" aria-label="Filter tips">
+          <button type="button" class="chip" data-tips="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-tips="study" aria-pressed="false">Study</button>
+          <button type="button" class="chip" data-tips="focus" aria-pressed="false">Focus</button>
+          <button type="button" class="chip" data-tips="wellbeing" aria-pressed="false">Well-being</button>
+        </div>
+        <ul id="tip-list" class="tip-grid"></ul>
+      </section>
+    </div>
+
+    <!-- ===== TAB: STATS ===== -->
+    <div id="tab-stats" class="tab-panel" hidden>
+      <section class="panel" aria-labelledby="stats-title">
+        <h2 id="stats-title">Your path in numbers</h2>
+        <p class="lead">Your own progress, not a competition. Everything is counted in this browser.</p>
+        <ul id="stat-list" class="stat-grid"></ul>
+      </section>
+      <section class="panel" aria-labelledby="week-title">
+        <h2 id="week-title">Focus this week (minutes)</h2>
+        <ul id="week-chart" class="week-chart"></ul>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
