@@ -280,7 +280,7 @@ function showResult() {
     reviewList.appendChild(makeElement("li", "No mistakes. Perfect score!"));
   }
   for (const item of missed) {
-    const li = makeElement("li", item.text);
+    const li = makeElement("li", item.number + ". " + item.text);
     li.appendChild(makeElement("p", "Your answer: " + item.yours + " · Correct answer: " + item.correct));
     reviewList.appendChild(li);
   }
