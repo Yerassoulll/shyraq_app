@@ -20,7 +20,7 @@ A study dashboard for university students. In one place, students can plan deadl
 - Open Trivia DB for quiz questions.
 
 ## 2. Features
-- **Design-to-code:** layout, palette and components follow our design: (https://www.figma.com/design/TpCMLh2K3GVQHYNChdlwFa/Untitled?node-id=0-1&t=JARsIhaTAsd3mwM4-1)
+- **Design-to-code:** layout, palette and components follow our design: ([https://www.figma.com/design/TpCMLh2K3GVQHYNChdlwFa/Untitled?node-id=0-1&t=JARsIhaTAsd3mwM4-1](https://www.figma.com/design/l4fL1aL4LEHu6MjvNuKcjB/Shyraq-Study-Dashboard?node-id=0-1&p=f&t=zxNWISXDNnuOFd8c-0))
 - **Tabs:** Today, Quiz, Planner, Habits, Knowledge, Stats (one page, sections shown and hidden with JavaScript).
 - **Profile:** name, study area and daily focus goal (form with validation and a success message).
 - **Themes:** Light, Night, Ocean, Forest, Sunset (CSS variables switched by `data-theme`), choice is remembered. The default palette pairs a soft lavender-tinted background with deep ink and a vivid violet accent.
